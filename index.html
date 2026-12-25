@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>圣诞快乐 · 专属冬日游乐园</title>
+  <title>可欣，圣诞快乐 · 冬日游乐园</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
@@ -196,13 +196,14 @@
         <div class="text-center md:text-left max-w-xl">
           <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-500/20 border border-rose-300/30 text-rose-200 text-xs font-medium mb-3">
             <span>✨</span>
-            <span id="heroDateBadge">2026 圣诞特别版</span>
+            <span id="heroDateBadge">2026 · 致最会做蛋糕的你</span>
           </div>
           <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight mb-2.5 leading-snug">
-            圣诞快乐，<span id="heroPartnerName" class="gold-text">亲爱的你</span> 🎄
+            圣诞快乐，<span id="heroPartnerName" class="gold-text">吕可欣</span> 🎄
           </h1>
           <p class="text-sm sm:text-base text-emerald-100/85 leading-relaxed mb-4">
-            外面在下雪，屋里有暖灯，而我为你准备了一座小小的圣诞游乐园。一起装扮圣诞树、拆开专属盲盒券、接住满屏礼物，再拆开那封藏着心里话的火漆情书吧。
+            外面在下雪，屋里有暖灯，而我为你准备了一座小小的圣诞游乐园。<br class="hidden sm:block" />
+            树梢上停着一只蝴蝶，是柔柔替你看着这一树的光；树下的甜点格是留给你的，等你把奶油挤成任何你喜欢的样子。一起装扮圣诞树、拆开专属盲盒券、接住满屏礼物，再拆开那封藏着心里话的火漆情书吧。
           </p>
           <div class="flex flex-wrap justify-center md:justify-start gap-2.5">
             <button id="btnHeroSurprise" type="button" class="px-4 py-2 rounded-xl bg-gradient-to-r from-rose-600 to-red-600 hover:from-rose-500 hover:to-red-500 text-white text-sm font-semibold shadow-lg shadow-red-900/40 border border-amber-200/30 transition cursor-pointer flex items-center gap-1.5">
@@ -568,7 +569,7 @@
                 ❤️
               </div>
               <div class="text-lg sm:text-xl font-bold text-amber-100 mb-1">
-                致：<span id="envelopeToName">亲爱的你</span>
+                致：<span id="envelopeToName">吕可欣</span>
               </div>
               <p class="text-xs sm:text-sm text-rose-100/80 mb-5">这封信封存着我写给你的圣诞悄悄话</p>
               <button id="btnUnsealLetter" type="button" class="px-5 py-2 rounded-xl bg-amber-300 hover:bg-amber-200 text-stone-950 font-bold text-sm shadow-lg transition cursor-pointer">
@@ -580,7 +581,7 @@
           <!-- Opened Parchment Letter View -->
           <div id="openedLetterView" class="hidden letter-paper rounded-2xl p-6 sm:p-8 pop-in relative">
             <div class="flex items-center justify-between border-b border-amber-900/15 pb-3 mb-4">
-              <div class="font-bold text-lg text-rose-900">Dear <span id="letterToName">亲爱的你</span>,</div>
+              <div class="font-bold text-lg text-rose-900">Dear <span id="letterToName">吕可欣</span>,</div>
               <span class="text-xs text-amber-800/70 font-medium">🎄 Merry Christmas</span>
             </div>
             <div id="letterBodyDisplay" class="whitespace-pre-line text-sm sm:text-base leading-8 text-stone-800 min-h-[150px]"></div>
@@ -589,7 +590,7 @@
                 重新慢慢读一遍
               </button>
               <div class="text-right font-bold text-rose-900">
-                —— <span id="letterFromName">永远爱你的我</span>
+                —— <span id="letterFromName">陆新波</span>
               </div>
             </div>
           </div>
@@ -671,33 +672,33 @@
       // ============================================================
       // SAFE STORAGE & DEFAULT STATE
       // ============================================================
-      const STORAGE_KEY = 'christmas_partner_park_v1';
+      const STORAGE_KEY = 'christmas_partner_park_v2';
 
       const DEFAULT_LETTER =
-        '圣诞快乐！\n\n谢谢你这一年一直陪在我身边，把普通的小日子也过得闪闪发光。和你一起吃的每一顿饭、散的每一次步、笑到停不下来的每一个瞬间，都是我今年最喜欢的礼物。\n\n新的一年，我也想继续做你的专属圣诞老人——陪你看雪、听你碎碎念、帮你把清单上的小愿望一个一个打上勾。\n\n愿你永远被温柔包围，开心不止圣诞，平安不止今夜。';
+        '可欣，圣诞快乐。\n\n今年最确定的一件事，是遇见你。你把日子过得像刚出炉的蛋糕——温热的、松软的、带着甜味，连等烤箱的那二十分钟都变得值得。\n\n你总说自己像柔柔，安静、心软，看见小动物就走不动路。可在我这里，你不只是温柔的那一个：你是会在厨房里为一颗草莓摆正位置的人，是会因为糖霜挤歪了笑出声的人，也是把我从所有坏情绪里轻轻抱出来的人。\n\n所以这座小小的游乐园是给你的。树梢上那只蝴蝶是柔柔，替你守着这一树的光；盲盒里的每一张券都算数；那封火漆信里的话，是我平时不好意思一次讲完的。\n\n新的一年，还想继续吃你做的蛋糕，也想慢慢学会做给你吃。\n\n圣诞快乐，我的可欣。';
 
       const DEFAULT_COUPONS = [
-        { id: 'c1', emoji: '🧋', title: '奶茶/咖啡无限续杯券', desc: '不管冷热甜度，只要你想喝，随时立刻安排！', opened: false, redeemed: false },
-        { id: 'c2', emoji: '🍳', title: '专属大厨下厨券', desc: '点你最想吃的菜，我来买菜做饭并包揽洗碗！', opened: false, redeemed: false },
-        { id: 'c3', emoji: '💆', title: '30分钟肩颈按摩券', desc: '累了就躺平，专属技师立刻上岗，力度任选。', opened: false, redeemed: false },
-        { id: 'c4', emoji: '🎬', title: '冬日电影马拉松券', desc: '窝在沙发盖好毯子，看你挑的电影配满桌零食。', opened: false, redeemed: false },
+        { id: 'c1', emoji: '🍰', title: '一起烤一个蛋糕券', desc: '你指挥，我打蛋筛粉洗碗，成品必须拍照存档！', opened: false, redeemed: false },
+        { id: 'c2', emoji: '🍓', title: '甜品店巡礼券', desc: '你挑店，我排队，一路吃到你满意为止。', opened: false, redeemed: false },
+        { id: 'c3', emoji: '🧁', title: '烘焙装备补给券', desc: '模具、裱花嘴、糖霜色粉，缺什么立刻买什么。', opened: false, redeemed: false },
+        { id: 'c4', emoji: '🦋', title: '小马宝莉陪看券', desc: '柔柔出场的集数优先，你讲设定我认真听。', opened: false, redeemed: false },
         { id: 'c5', emoji: '👂', title: '无条件听你吐槽券', desc: '绝对站你这边，不讲大道理，只给抱抱和夸夸！', opened: false, redeemed: false },
         { id: 'c6', emoji: '🌟', title: '终极神秘心愿直通券', desc: '由你亲自填写任何合理小愿望，一键生效！', opened: false, redeemed: false }
       ];
 
       const DEFAULT_WISHES = [
-        { id: 'w1', text: '这个冬天要一起吃一顿热腾腾的火锅 🍲', time: '圣诞夜' },
-        { id: 'w2', text: '明年一起去一个没去过的城市看海 ✨', time: '圣诞夜' }
+        { id: 'w1', text: '圣诞夜一起烤一个姜饼蛋糕 🎂', time: '圣诞夜' },
+        { id: 'w2', text: '春天去看一次有蝴蝶的花园 🦋', time: '圣诞夜' }
       ];
 
       const DEFAULT_ORNAMENTS = [
-        { id: 'o1', emoji: '🔴', x: 46, y: 40 },
+        { id: 'o1', emoji: '🦋', x: 46, y: 34 },
         { id: 'o2', emoji: '⭐', x: 56, y: 48 },
-        { id: 'o3', emoji: '🍬', x: 40, y: 60 },
+        { id: 'o3', emoji: '🍰', x: 40, y: 60 },
         { id: 'o4', emoji: '🔔', x: 60, y: 63 },
         { id: 'o5', emoji: '🎀', x: 50, y: 74 },
         { id: 'o6', emoji: '💖', x: 34, y: 77 },
-        { id: 'o7', emoji: '🍪', x: 67, y: 76 }
+        { id: 'o7', emoji: '🍓', x: 67, y: 76 }
       ];
 
       function loadState() {
@@ -706,8 +707,8 @@
           if (raw) {
             const parsed = JSON.parse(raw);
             return {
-              partnerName: parsed.partnerName || '亲爱的你',
-              myName: parsed.myName || '永远爱你的我',
+              partnerName: parsed.partnerName || '吕可欣',
+              myName: parsed.myName || '陆新波',
               letterBody: parsed.letterBody || DEFAULT_LETTER,
               coupons: Array.isArray(parsed.coupons) && parsed.coupons.length ? parsed.coupons : JSON.parse(JSON.stringify(DEFAULT_COUPONS)),
               wishes: Array.isArray(parsed.wishes) ? parsed.wishes : JSON.parse(JSON.stringify(DEFAULT_WISHES)),
@@ -719,8 +720,8 @@
           // Fallback to in-memory defaults
         }
         return {
-          partnerName: '亲爱的你',
-          myName: '永远爱你的我',
+          partnerName: '吕可欣',
+          myName: '陆新波',
           letterBody: DEFAULT_LETTER,
           coupons: JSON.parse(JSON.stringify(DEFAULT_COUPONS)),
           wishes: JSON.parse(JSON.stringify(DEFAULT_WISHES)),
@@ -1773,8 +1774,8 @@
 
       document.getElementById('customizeForm').addEventListener('submit', (e) => {
         e.preventDefault();
-        appState.partnerName = document.getElementById('inputPartnerName').value.trim() || '亲爱的你';
-        appState.myName = document.getElementById('inputMyName').value.trim() || '永远爱你的我';
+        appState.partnerName = document.getElementById('inputPartnerName').value.trim() || '吕可欣';
+        appState.myName = document.getElementById('inputMyName').value.trim() || '陆新波';
         appState.letterBody = document.getElementById('inputLetterBody').value.trim() || DEFAULT_LETTER;
         saveState();
         syncPersonalizationUI();
@@ -1784,8 +1785,8 @@
       });
 
       document.getElementById('btnRestoreDefaults').addEventListener('click', () => {
-        document.getElementById('inputPartnerName').value = '亲爱的你';
-        document.getElementById('inputMyName').value = '永远爱你的我';
+        document.getElementById('inputPartnerName').value = '吕可欣';
+        document.getElementById('inputMyName').value = '陆新波';
         document.getElementById('inputLetterBody').value = DEFAULT_LETTER;
         showToast('已填入默认模板，点击「保存生效」即可应用');
       });
