@@ -196,14 +196,14 @@
         <div class="text-center md:text-left max-w-xl">
           <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-500/20 border border-rose-300/30 text-rose-200 text-xs font-medium mb-3">
             <span>✨</span>
-            <span id="heroDateBadge">2026 · 致最会做蛋糕的你</span>
+            <span id="heroDateBadge">2026 · 我烤蛋糕，带你看世界</span>
           </div>
           <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight mb-2.5 leading-snug">
             圣诞快乐，<span id="heroPartnerName" class="gold-text">吕可欣</span> 🎄
           </h1>
           <p class="text-sm sm:text-base text-emerald-100/85 leading-relaxed mb-4">
             外面在下雪，屋里有暖灯，而我为你准备了一座小小的圣诞游乐园。<br class="hidden sm:block" />
-            树梢上停着一只蝴蝶，是柔柔替你看着这一树的光；树下的甜点格是留给你的，等你把奶油挤成任何你喜欢的样子。一起装扮圣诞树、拆开专属盲盒券、接住满屏礼物，再拆开那封藏着心里话的火漆情书吧。
+            树梢上站着小马柔柔，替我们看着这一树的光；树下的甜点格是留给你的，等你把奶油挤成任何你喜欢的样子。一起装扮圣诞树、拆开专属盲盒券、接住满屏礼物，再拆开那封藏着心里话的火漆情书吧。
           </p>
           <div class="flex flex-wrap justify-center md:justify-start gap-2.5">
             <button id="btnHeroSurprise" type="button" class="px-4 py-2 rounded-xl bg-gradient-to-r from-rose-600 to-red-600 hover:from-rose-500 hover:to-red-500 text-white text-sm font-semibold shadow-lg shadow-red-900/40 border border-amber-200/30 transition cursor-pointer flex items-center gap-1.5">
@@ -284,7 +284,7 @@
       <div class="relative z-10 flex items-center justify-between gap-3 sm:gap-6">
         <img src="assets/fluttershy.png?v=3" alt="扎马尾辫的柔柔" class="w-24 sm:w-36 shrink-0 float-slow drop-shadow-xl" loading="lazy" />
         <p class="flex-1 text-center text-xs sm:text-sm text-emerald-100/85 leading-relaxed px-1">
-          柔柔替你守着这一树的灯 🦋<br class="sm:hidden" />
+          小马柔柔替你守着这一树的灯<br class="sm:hidden" />
           <span class="text-amber-200/70">蛋糕就留给今天最想来一口的你 🍓</span>
         </p>
         <img src="assets/cake.png" alt="草莓奶油蛋糕" class="w-24 sm:w-32 shrink-0 drop-shadow-xl" loading="lazy" />
@@ -335,6 +335,11 @@
               <div class="absolute top-12 right-12 text-amber-100 text-sm light-twinkle" style="animation-delay:0.5s">✧</div>
               <div class="absolute top-24 left-14 text-amber-200 text-[10px] light-twinkle" style="animation-delay:1s">✦</div>
               <div class="absolute top-20 right-8 text-amber-100 text-xs light-twinkle" style="animation-delay:0.2s">✦</div>
+            </div>
+
+            <!-- Fluttershy sitting on the tree branch -->
+            <div class="absolute top-2 right-2 w-16 sm:w-20 pointer-events-none float-slow opacity-95">
+              <img src="assets/fluttershy.png?v=3" alt="小马柔柔" loading="lazy" class="w-full h-auto drop-shadow-xl" />
             </div>
 
             <!-- Interactive SVG Tree -->
@@ -688,13 +693,13 @@
       const STORAGE_KEY = 'christmas_partner_park_v2';
 
       const DEFAULT_LETTER =
-        '可欣，圣诞快乐。\n\n今年最确定的一件事，是遇见你。你把日子过得像刚出炉的蛋糕——温热的、松软的、带着甜味，连等烤箱的那二十分钟都变得值得。\n\n所以这座小小的游乐园是给你的。树梢上那只蝴蝶是柔柔，替你守着这一树的光；盲盒里的每一张券都算数；那封火漆信里的话，是我平时不好意思一次讲完的。\n\n新的一年，还想继续吃你做的蛋糕，也想慢慢学会做给你吃。\n\n圣诞快乐，我的可欣。';
+        '可欣，圣诞快乐。\n\n今年最确定的一件事，是遇见你。你把日子过得像刚出炉的蛋糕——温热的、松软的、带着甜味，连等烤箱的那二十分钟都变得值得。\n\n所以这座小小的游乐园是给你的。树梢上那只小马是柔柔，替你守着这一树的光；盲盒里的每一张券都算数；那封火漆信里的话，是我平时不好意思一次讲完的。\n\n新的一年，蛋糕我来做，你负责吃；天气好的时候别宅着，我带着你去看世界。\n\n圣诞快乐，我的可欣。';
 
       const DEFAULT_COUPONS = [
         { id: 'c1', emoji: '🍰', title: '一起烤一个蛋糕券', desc: '你指挥，我打蛋筛粉洗碗，成品必须拍照存档！', opened: false, redeemed: false },
         { id: 'c2', emoji: '🍓', title: '甜品店巡礼券', desc: '你挑店，我排队，一路吃到你满意为止。', opened: false, redeemed: false },
         { id: 'c3', emoji: '🧁', title: '烘焙装备补给券', desc: '模具、裱花嘴、糖霜色粉，缺什么立刻买什么。', opened: false, redeemed: false },
-        { id: 'c4', emoji: '🦋', title: '小马宝莉陪看券', desc: '柔柔出场的集数优先，你讲设定我认真听。', opened: false, redeemed: false },
+        { id: 'c4', emoji: '🐴', title: '小马宝莉陪看券', desc: '柔柔出场的集数优先，你讲设定我认真听。', opened: false, redeemed: false },
         { id: 'c5', emoji: '👂', title: '无条件听你吐槽券', desc: '绝对站你这边，不讲大道理，只给抱抱和夸夸！', opened: false, redeemed: false },
         { id: 'c6', emoji: '🌟', title: '终极神秘心愿直通券', desc: '由你亲自填写任何合理小愿望，一键生效！', opened: false, redeemed: false }
       ];
@@ -705,7 +710,7 @@
       ];
 
       const DEFAULT_ORNAMENTS = [
-        { id: 'o1', emoji: '🦋', x: 46, y: 34 },
+        { id: 'o1', emoji: '🐴', x: 46, y: 34 },
         { id: 'o2', emoji: '⭐', x: 56, y: 48 },
         { id: 'o3', emoji: '🍰', x: 40, y: 60 },
         { id: 'o4', emoji: '🔔', x: 60, y: 63 },
